@@ -1,0 +1,22 @@
+services:
+  clawdbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clawdbot
+    container_name: clawdbot
+    networks:
+      - network_ai
+    ports:
+      - "0.0.0.0:18790:18789"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+networks:
+  network_ai:
+    external: true
